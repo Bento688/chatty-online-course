@@ -33,7 +33,6 @@ export const useChatStore = create((set, get) => ({
       set({ isMessagesLoading: false });
     }
   },
-
   sendMessage: async (messageData) => {
     const { selectedUser, messages } = get();
     try {
@@ -43,13 +42,7 @@ export const useChatStore = create((set, get) => ({
       );
       set({ messages: [...messages, res.data] });
     } catch (error) {
-      if (error.response) {
-        // error.response exists, you can access its properties
-        console.error("Error data:", error.response.data);
-      } else {
-        // error.response is undefined, handle other types of errors
-        console.error("Non-response error:", error.message);
-      }
+      toast.error(error.response.data.message);
     }
   },
 
@@ -63,7 +56,10 @@ export const useChatStore = create((set, get) => ({
       const isMessageSentFromSelectedUser =
         newMessage.senderId === selectedUser._id;
       if (!isMessageSentFromSelectedUser) return;
-      set({ messages: [...get().messages, newMessage] });
+
+      set({
+        messages: [...get().messages, newMessage],
+      });
     });
   },
 

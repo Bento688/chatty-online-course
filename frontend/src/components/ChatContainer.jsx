@@ -1,12 +1,11 @@
-import { useEffect } from "react";
-import { useChatStore } from "../store/useChatStore.js";
-import { formatMessageTime } from "../lib/utils.js";
+import { useChatStore } from "../store/useChatStore";
+import { useEffect, useRef } from "react";
 
-import ChatHeader from "./ChatHeader.jsx";
-import MessageInput from "./MessageInput.jsx";
-import MessageSkeleton from "./skeletons/MessageSkeleton.jsx";
-import { useAuthStore } from "../store/useAuthStore.js";
-import { useRef } from "react";
+import ChatHeader from "./ChatHeader";
+import MessageInput from "./MessageInput";
+import MessageSkeleton from "./skeletons/MessageSkeleton";
+import { useAuthStore } from "../store/useAuthStore";
+import { formatMessageTime } from "../lib/utils";
 
 const ChatContainer = () => {
   const {
@@ -54,7 +53,7 @@ const ChatContainer = () => {
       <ChatHeader />
 
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
-        {(messages && []).map((message) => (
+        {messages.map((message) => (
           <div
             key={message._id}
             className={`chat ${
@@ -62,7 +61,7 @@ const ChatContainer = () => {
             }`}
             ref={messageEndRef}
           >
-            <div className="chat-image avatar">
+            <div className=" chat-image avatar">
               <div className="size-10 rounded-full border">
                 <img
                   src={
@@ -84,7 +83,7 @@ const ChatContainer = () => {
                 <img
                   src={message.image}
                   alt="Attachment"
-                  className="sm:max-w-[200px] rounded-mb mb-2"
+                  className="sm:max-w-[200px] rounded-md mb-2"
                 />
               )}
               {message.text && <p>{message.text}</p>}
@@ -97,5 +96,4 @@ const ChatContainer = () => {
     </div>
   );
 };
-
 export default ChatContainer;
